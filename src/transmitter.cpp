@@ -7,10 +7,10 @@ namespace {
 constexpr float PRESSURE_MIN_PSI = 0.0f;
 constexpr float PRESSURE_MAX_PSI = 3000.0f;
 
-// Transdutor 4-20 mA com resistor shunt de 150 ohms:
-// 4 mA * 150 ohms = 0,6 V; 20 mA * 150 ohms = 3,0 V.
-constexpr float SENSOR_MIN_VOLTAGE = 0.6f;
-constexpr float SENSOR_MAX_VOLTAGE = 3.0f;
+// Transdutor 4-20 mA com resistor shunt medido em 149,8 ohms:
+// 4 mA * 149,8 ohms = 0,5992 V; 20 mA * 149,8 ohms = 2,996 V.
+constexpr float SENSOR_MIN_VOLTAGE = 0.5992f;
+constexpr float SENSOR_MAX_VOLTAGE = 2.996f;
 
 constexpr uint8_t PRESSURE_ADC_PIN = 34;
 constexpr uint32_t SEND_INTERVAL_MS = 500;
@@ -101,7 +101,8 @@ void setup() {
   pinMode(PRESSURE_ADC_PIN, INPUT);
   Serial.printf("Leitura direta no ADC habilitada no GPIO%u.\n",
                 PRESSURE_ADC_PIN);
-  Serial.println("Shunt 150 ohms: 0,6 V = 0 psi | 3,0 V = 3000 psi.");
+  Serial.println(
+      "Shunt 149,8 ohms: 0,5992 V = 0 psi | 2,996 V = 3000 psi.");
 
   espNowReady = startEspNow();
   if (espNowReady) {
